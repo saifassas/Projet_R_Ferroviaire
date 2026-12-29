@@ -16,6 +16,8 @@ public class Gare {
 
     private final List<Quai> quais = new ArrayList<>();
 
+    private final List<CheminFer> cheminsFer = new ArrayList<>();
+
     private int nombreQuais;
 
     public Gare() {
@@ -57,6 +59,18 @@ public class Gare {
         quais.add(quai);
         quai.setGare(this);
         nombreQuais = quais.size();
+    }
+
+    /**
+     * Retourne les chemins de fer reliés à la gare, en lecture seule.
+     */
+    public List<CheminFer> getCheminsFer() {
+        return Collections.unmodifiableList(cheminsFer);
+    }
+
+    /** Réservé au constructeur de {@link CheminFer}, qui associe ses deux gares. */
+    void ajouterCheminFer(CheminFer cheminFer) {
+        cheminsFer.add(cheminFer);
     }
 
     public int getNombreQuais() {
