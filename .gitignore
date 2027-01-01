@@ -2,3 +2,6 @@
 target/
 .idea/
 .mvn/
+cartographie-lib-collab/
+repo_dist_git/
+sauvegarde-git/
