@@ -1,0 +1,26 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <title>Réservation</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<nav><a href="/">Rechercher un trajet</a></nav>
+<h1 th:text="${'Réservation ' + reservation.id + ' : ' + (reservation.statut == 'CONFIRMEE' ? 'confirmée' : 'annulée')}"></h1>
+<p th:text="${'Usager : ' + reservation.usager.nom}"></p>
+<table>
+    <tr><th>Départ</th><th>Arrivée</th><th>Train</th><th>Wagon</th><th>Place</th></tr>
+    <tr th:each="segment : ${reservation.segments}">
+        <td th:text="${#temporals.format(segment.heureDepart, 'dd/MM/yyyy HH:mm') + ', ' + segment.gareDepart + ', quai ' + segment.quaiDepart}"></td>
+        <td th:text="${segment.gareArrivee}"></td>
+        <td th:text="${segment.matriculeTrain}"></td>
+        <td th:text="${segment.numeroWagon}"></td>
+        <td th:text="${segment.numeroPlace}"></td>
+    </tr>
+</table>
+<form method="post" th:if="${reservation.statut == 'CONFIRMEE'}" th:action="@{/reservations/{id}/annuler(id=${reservation.id})}">
+    <button>Annuler la réservation</button>
+</form>
+</body>
+</html>

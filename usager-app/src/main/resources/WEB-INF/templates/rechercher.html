@@ -1,0 +1,17 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <title>Réserver un trajet</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<nav><a href="/">Rechercher un trajet</a></nav>
+<h1>Rechercher un trajet</h1>
+<form method="get" action="/trajets">
+    <label>Gare de départ <input name="gareDepart" required/></label>
+    <label>Gare d'arrivée <input name="gareArrivee" required/></label>
+    <button>Rechercher</button>
+</form>
+</body>
+</html>

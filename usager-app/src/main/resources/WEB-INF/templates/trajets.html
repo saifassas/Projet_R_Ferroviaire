@@ -1,0 +1,28 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <title>Trajets trouvés</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<nav><a href="/">Rechercher un trajet</a></nav>
+<h1 th:text="${gareDepart + ' vers ' + gareArrivee}"></h1>
+<p th:if="${trajets.isEmpty()}">Aucun trajet ne relie ces deux gares.</p>
+<form method="post" action="/reservations" th:each="trajet : ${trajets}">
+    <fieldset th:with="depart=${trajet.arrets[0]}, arrivee=${trajet.arrets[trajet.arrets.size() - 1]}">
+        <legend th:text="${'Train ' + trajet.segments[0].train.matricule}"></legend>
+        <p th:text="${'Départ : ' + #temporals.format(depart.dateHoraire, 'dd/MM/yyyy HH:mm') + ', ' + depart.gare.nom + ', quai ' + depart.quai.numero}"></p>
+        <p th:text="${'Arrivée : ' + #temporals.format(arrivee.dateHoraire, 'dd/MM/yyyy HH:mm') + ', ' + arrivee.gare.nom}"></p>
+        <p th:text="${'Durée : ' + trajet.duree + ' min'}"></p>
+        <input type="hidden" name="trajetId" th:value="${trajet.id}"/>
+        <input type="hidden" name="gareDepart" th:value="${gareDepart}"/>
+        <input type="hidden" name="gareArrivee" th:value="${gareArrivee}"/>
+        <label>Nom <input name="nom" required/></label>
+        <label>Email <input type="email" name="email" required/></label>
+        <label>Place <select name="typePlace"><option>fenêtre</option><option>couloir</option></select></label>
+        <button>Réserver</button>
+    </fieldset>
+</form>
+</body>
+</html>
