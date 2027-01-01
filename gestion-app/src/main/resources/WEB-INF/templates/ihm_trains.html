@@ -1,0 +1,40 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <title>Trains</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<nav><a href="/">Accueil</a><a href="/ihm/reseau">Réseau</a><a href="/ihm/trains">Trains</a><a href="/ihm/trajets">Trajets</a></nav>
+<h1>Trains</h1>
+<table>
+    <tr><th>Matricule</th><th>Type et vitesse maximale (km/h)</th><th>Wagons</th><th></th></tr>
+    <tr th:each="train : ${trains}">
+        <td><a th:href="@{/ihm/train(matricule=${train.matricule})}" th:text="${train.matricule}"></a></td>
+        <td>
+            <form method="post" action="/ihm/trains/modifier">
+                <input type="hidden" name="matricule" th:value="${train.matricule}"/>
+                <select name="type" aria-label="Type">
+                    <option th:selected="${train.type == 'TER'}">TER</option>
+                    <option th:selected="${train.type == 'TGV'}">TGV</option>
+                </select>
+                <input type="number" name="vitesseMax" aria-label="Vitesse maximale" min="1" th:value="${train.vitesseMax}" required/>
+                <button>Enregistrer</button>
+            </form>
+        </td>
+        <td th:text="${train.wagons.size()}"></td>
+        <td>
+            <form method="post" action="/ihm/trains/supprimer">
+                <input type="hidden" name="matricule" th:value="${train.matricule}"/>
+                <button>Supprimer</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<form method="post" action="/ihm/trains/creer">
+    <label>Matricule <input name="matricule" required/></label>
+    <button>Créer un train</button>
+</form>
+</body>
+</html>

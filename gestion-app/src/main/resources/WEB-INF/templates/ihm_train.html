@@ -1,0 +1,33 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <title>Train</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<nav><a href="/">Accueil</a><a href="/ihm/reseau">Réseau</a><a href="/ihm/trains">Trains</a><a href="/ihm/trajets">Trajets</a></nav>
+<p th:text="'Train ' + ${train.matricule} + ' ! '"></p>
+<p>Type : <span th:text="${train.type}"></span>, vitesse maximale : <span th:text="${train.vitesseMax}"></span> km/h</p>
+<h2>Wagons</h2>
+<table>
+    <tr><th>Numéro</th><th>Nombre de places</th><th></th></tr>
+    <tr th:each="wagon : ${train.wagons}">
+        <td th:text="${wagon.numero}"></td>
+        <td th:text="${wagon.nombreDePlaces}"></td>
+        <td>
+            <form method="post" action="/ihm/wagons/supprimer">
+                <input type="hidden" name="matricule" th:value="${train.matricule}"/>
+                <input type="hidden" name="numero" th:value="${wagon.numero}"/>
+                <button>Retirer</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<form method="post" action="/ihm/wagons/creer">
+    <input type="hidden" name="matricule" th:value="${train.matricule}"/>
+    <label>Places <input type="number" name="nombreDePlaces" min="1" value="20" required/></label>
+    <button>Ajouter un wagon</button>
+</form>
+</body>
+</html>

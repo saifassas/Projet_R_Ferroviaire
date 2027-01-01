@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; max-width: 62rem; margin: 2rem auto; padding: 0 1rem; color: #1d2733; }
+nav { margin-bottom: 1.5rem; }
+nav a { margin-right: 1rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border-bottom: 1px solid #d5dbe1; padding: .5rem; text-align: left; vertical-align: top; }
+form { margin: .25rem 0; }
+fieldset { border: 1px solid #d5dbe1; margin: 1rem 0; }
+label { margin-right: 1rem; }
+input, select, button { font: inherit; padding: .2rem .4rem; }
+.erreur { color: #a61b1b; }

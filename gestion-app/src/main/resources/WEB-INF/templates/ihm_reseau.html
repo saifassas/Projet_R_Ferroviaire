@@ -1,0 +1,72 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <title>Réseau</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<nav><a href="/">Accueil</a><a href="/ihm/reseau">Réseau</a><a href="/ihm/trains">Trains</a><a href="/ihm/trajets">Trajets</a></nav>
+<h1>Réseau</h1>
+<h2>Gares</h2>
+<table>
+    <tr><th>Nom</th><th>Quais</th><th></th></tr>
+    <tr th:each="gare : ${gares}">
+        <td>
+            <form method="post" action="/ihm/gares/modifier">
+                <input type="hidden" name="id" th:value="${gare.id}"/>
+                <input name="nom" aria-label="Nom de la gare" th:value="${gare.nom}" required/>
+                <button>Renommer</button>
+            </form>
+        </td>
+        <td th:text="${gare.nombreQuais}"></td>
+        <td>
+            <form method="post" action="/ihm/gares/supprimer">
+                <input type="hidden" name="id" th:value="${gare.id}"/>
+                <button>Supprimer</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<form method="post" action="/ihm/gares/creer">
+    <label>Nom <input name="nom" required/></label>
+    <label>Nombre de quais <input type="number" name="nombreQuais" min="1" value="1" required/></label>
+    <button>Créer une gare</button>
+</form>
+
+<h2>Chemins de fer</h2>
+<table>
+    <tr><th>Gares reliées</th><th>Distance (km)</th><th>Voies</th><th></th></tr>
+    <tr th:each="chemin : ${chemins}">
+        <td th:text="${chemin.gareA.nom + ' - ' + chemin.gareB.nom}"></td>
+        <td th:text="${chemin.distance}"></td>
+        <td>
+            <div th:each="voie : ${chemin.voies}" th:text="${'Voie ' + voie.id + ' : ' + voie.sens + ', ' + voie.vitesseMax + ' km/h'}"></div>
+            <form method="post" action="/ihm/voies/creer">
+                <input type="hidden" name="cheminFer" th:value="${chemin.id}"/>
+                <input name="sens" aria-label="Sens" placeholder="Sens" size="8" required/>
+                <input type="number" name="vitesseMax" aria-label="Vitesse maximale" min="1" value="160" required/>
+                <button>Ajouter une voie</button>
+            </form>
+        </td>
+        <td>
+            <form method="post" action="/ihm/chemins/supprimer">
+                <input type="hidden" name="id" th:value="${chemin.id}"/>
+                <button>Supprimer</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<form method="post" action="/ihm/chemins/creer">
+    <fieldset>
+        <legend>Nouveau chemin de fer</legend>
+        <label>Gare A <select name="gareA"><option th:each="gare : ${gares}" th:value="${gare.id}" th:text="${gare.nom}"></option></select></label>
+        <label>Gare B <select name="gareB"><option th:each="gare : ${gares}" th:value="${gare.id}" th:text="${gare.nom}"></option></select></label>
+        <label>Distance (km) <input type="number" name="distance" min="0.1" step="0.1" required/></label>
+        <label>Sens de la voie <input name="sens" size="8" required/></label>
+        <label>Vitesse maximale <input type="number" name="vitesseMax" min="1" value="160" required/></label>
+        <button>Créer le chemin de fer</button>
+    </fieldset>
+</form>
+</body>
+</html>

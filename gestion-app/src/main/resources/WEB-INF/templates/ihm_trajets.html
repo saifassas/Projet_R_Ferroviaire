@@ -1,0 +1,59 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <title>Trajets</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<nav><a href="/">Accueil</a><a href="/ihm/reseau">Réseau</a><a href="/ihm/trains">Trains</a><a href="/ihm/trajets">Trajets</a></nav>
+<h1>Trajets</h1>
+<table>
+    <tr><th>Numéro</th><th>Arrêts</th><th>Durée</th><th>Départ et train</th><th></th></tr>
+    <tr th:each="trajet : ${trajets}">
+        <td th:text="${trajet.id}"></td>
+        <td>
+            <div th:each="arret : ${trajet.arrets}" th:text="${#temporals.format(arret.dateHoraire, 'dd/MM/yyyy HH:mm') + ' : ' + arret.gare.nom + ', quai ' + arret.quai.numero}"></div>
+        </td>
+        <td th:text="${trajet.duree + ' min'}"></td>
+        <td>
+            <form method="post" action="/ihm/trajets/modifier">
+                <input type="hidden" name="id" th:value="${trajet.id}"/>
+                <input type="datetime-local" name="heureDepart" aria-label="Heure de départ" th:value="${#temporals.format(trajet.heureDepart, 'yyyy-MM-dd''T''HH:mm')}" required/>
+                <select name="matricule" aria-label="Train"><option th:each="train : ${trains}" th:value="${train.matricule}" th:text="${train.matricule}" th:selected="${train.matricule == trajet.segments[0].train.matricule}"></option></select>
+                <button>Enregistrer</button>
+            </form>
+        </td>
+        <td>
+            <form method="post" action="/ihm/trajets/supprimer">
+                <input type="hidden" name="id" th:value="${trajet.id}"/>
+                <button>Supprimer</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<form method="post" action="/ihm/trajets/creer">
+    <fieldset>
+        <legend>Nouveau trajet</legend>
+        <p>
+            <label>Départ <input type="datetime-local" name="heureDepart" required/></label>
+            <label>Train <select name="matricule"><option th:each="train : ${trains}" th:value="${train.matricule}" th:text="${train.matricule}"></option></select></label>
+        </p>
+        <p>
+            <label>Gare de départ <select name="gareDepart"><option th:each="gare : ${gares}" th:value="${gare.id}" th:text="${gare.nom}"></option></select></label>
+            <label>Quai <input type="number" name="quaiDepart" min="1" value="1" required/></label>
+        </p>
+        <p>Voies empruntées, dans l'ordre (laissez vides les lignes inutiles) :</p>
+        <p th:each="i : ${#numbers.sequence(1, 4)}">
+            <label><span th:text="${'Voie ' + i}"></span>
+                <select name="voies">
+                    <option value=""></option>
+                    <option th:each="voie : ${voies}" th:value="${voie.id}" th:text="${voie.cheminFer.gareA.nom + ' - ' + voie.cheminFer.gareB.nom + ' (voie ' + voie.id + ', sens ' + voie.sens + ')'}"></option>
+                </select></label>
+            <label>Quai d'arrivée <input type="number" name="quais" min="1" value="1" required/></label>
+        </p>
+        <button>Créer le trajet</button>
+    </fieldset>
+</form>
+</body>
+</html>
